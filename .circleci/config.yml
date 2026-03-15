@@ -1,0 +1,16 @@
+version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/node:20.10.0
+    steps:
+      - checkout
+      - run:
+          name: Instalar dependencias
+          command: npm install --legacy-peer-deps
+      - run:
+          name: Tests Unitarios
+          command: npm test -- --watch=false --browsers=ChromeHeadless
+      - run:
+          name: Compilar
+          command: npm run build
